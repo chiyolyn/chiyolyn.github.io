@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="zh-CN" data-game-variant="clamp">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, viewport-fit=cover" />
+    <meta name="theme-color" content="#f5f7f5" />
+    <meta name="description" content="模型汤夹爪版，夹持并投下模型图形标。" />
+    <title>Model Soup</title>
+    <link rel="preload" href="./background-line.webp" as="image" />
+    <link rel="preload" href="./background-watercolor.webp" as="image" />
+    <style>
+      .clamp-nozzle { width: 40px; height: 44px; top: -18px; }
+      .clamp-nozzle { filter: drop-shadow(0 2px 2px rgba(20, 22, 24, .18)); }
+      .clamp-nozzle .clamp-metal { fill: url(#icon-dark); }
+      .clamp-nozzle .clamp-glass { fill: url(#icon-glass); }
+      .clamp-nozzle .clamp-arm { transition: transform .18s ease; }
+      .clamp-nozzle .clamp-left { transform-origin: 15px 16px; }
+      .clamp-nozzle .clamp-right { transform-origin: 25px 16px; }
+      .clamp-nozzle.is-open .clamp-left { transform: rotate(18deg); }
+      .clamp-nozzle.is-open .clamp-right { transform: rotate(-18deg); }
+      @media (prefers-reduced-motion: reduce) { .clamp-nozzle .clamp-arm { transition: none; } }
+    </style>
+    <script type="module" crossorigin src="./assets/clamp-LBNnbcjE.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/i18n-D96hjYL7.js">
+    <link rel="modulepreload" crossorigin href="./assets/index-CkAucAjd.js">
+    <link rel="modulepreload" crossorigin href="./assets/main-CMUAbDqL.js">
+    <link rel="stylesheet" crossorigin href="./assets/main-CGcQvBkh.css">
+  </head>
+  <body>
+    <div class="app-shell">
+      <svg class="svg-defs" aria-hidden="true">
+        <defs>
+          <linearGradient id="icon-dark" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#55575a" /><stop offset=".48" stop-color="#202224" /><stop offset="1" stop-color="#050607" /></linearGradient>
+          <linearGradient id="icon-glass" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff" stop-opacity=".94" /><stop offset=".48" stop-color="#e8e9eb" stop-opacity=".72" /><stop offset="1" stop-color="#9fa2a6" stop-opacity=".38" /></linearGradient>
+        </defs>
+      </svg>
+      <div class="top-controls">
+        <button id="language" class="glass-control language-toggle" type="button" aria-label="界面语言" title="界面语言">简</button>
+        <span class="control-divider" aria-hidden="true"></span>
+        <button id="mute" class="button secondary icon-button" type="button" data-i18n-aria="muteOn" data-muted="false" aria-label="声音：开" title="声音：开">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path fill="url(#icon-dark)" d="M11 4 5.5 8.5H2v7h3.5L11 20Z" />
+            <path class="sound-on" fill="none" stroke="url(#icon-dark)" stroke-width="2.6" stroke-linecap="round" d="M15 8a6 6 0 0 1 0 8M18 5a10 10 0 0 1 0 14" />
+            <path class="sound-off" fill="none" stroke="url(#icon-dark)" stroke-width="2.8" stroke-linecap="round" d="m16 9 5 6m0-6-5 6" />
+          </svg>
+        </button>
+        <button class="glass-control background-option" type="button" data-background="watercolor" data-i18n-aria="backgroundWatercolor" data-i18n-title="backgroundWatercolor" aria-label="水彩背景" title="水彩背景">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="url(#icon-dark)" d="M12 2S5 10.2 5 14.5a7 7 0 0 0 14 0C19 10.2 12 2 12 2Z" /><path fill="url(#icon-glass)" d="M11.7 6.2c-1 2.1-3.8 5.7-3.8 8.3a4.3 4.3 0 0 0 4.3 4.3c-1.8-3.2 1.5-6.8-.5-12.6Z" /></svg>
+        </button>
+        <button id="info-toggle" class="glass-control" type="button" data-i18n-aria="help" data-i18n-title="help" aria-label="游戏说明" title="游戏说明">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle fill="url(#icon-dark)" cx="12" cy="12" r="9" /><path fill="url(#icon-glass)" d="M10.7 9h2.6v8h-2.6Zm0-4h2.6v2.6h-2.6Z" /></svg>
+        </button>
+      </div>
+      <main class="lab">
+        <div class="game-layout">
+          <aside class="panel left-panel">
+            <div class="brand">Model Soup <span data-i18n="entryTitle">模型汤</span></div>
+            <div class="side-controls">
+              <div class="icon-controls">
+                <button id="restart" class="button secondary icon-button" type="button" data-i18n-aria="restart" data-i18n-title="restart" aria-label="重新开始" title="重新开始">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="url(#icon-dark)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" d="M20 11a8 8 0 1 0-2 6M20 4v7h-7" /><path fill="url(#icon-glass)" d="m9 5 4 3-4 3Z" /></svg>
+                </button>
+              </div>
+              <button id="debug-toggle" class="button secondary" type="button" data-i18n="debugToggle" hidden>碰撞体</button>
+            </div>
+            <div class="eyebrow" data-i18n="score">实验进度 / SCORE</div>
+            <div id="score" class="score">0</div>
+            <div class="best"><span data-i18n="best">最高</span> <strong id="best">0</strong></div>
+            <div id="debug-panel" hidden>
+              <label for="debug-level" data-i18n="debugLevel">调试等级</label>
+              <select id="debug-level"></select>
+              <button id="clear-data" class="button secondary" type="button" data-i18n="clearData">清除测试数据</button>
+              <p data-i18n="debugHint">开启 `?debug=1` 后可指定当前等级。按 H 切换碰撞体。</p>
+            </div>
+          </aside>
+          <section class="receiver" aria-label="LLM 合成游戏区">
+            <svg class="receiver-outline" viewBox="0 0 330 480" preserveAspectRatio="none" aria-hidden="true">
+              <path vector-effect="non-scaling-stroke" d="M20 1.5H321Q328.5 1.5 328.5 10V463Q328.5 478.5 313 478.5H17Q1.5 478.5 1.5 463V16Q1.5 8 -13 1.5H20" />
+              <path class="inner-wall" vector-effect="non-scaling-stroke" d="M21 4H320Q325.5 4 325.5 11V462Q325.5 475.5 312 475.5H18Q4.5 475.5 4.5 462V19" />
+            </svg>
+            <div class="capacity-line"><span data-i18n="capacityLine">容量警戒线</span></div>
+            <div id="drop-nozzle" class="drop-nozzle clamp-nozzle" aria-hidden="true">
+              <svg viewBox="0 0 40 44">
+                <rect class="clamp-metal" x="18" y="0" width="4" height="10" rx="1" />
+                <rect class="clamp-metal" x="11" y="8" width="18" height="9" rx="2" />
+                <path class="clamp-arm clamp-left clamp-metal" d="M14 15h6L11 35l-4 2-2-4Z" />
+                <path class="clamp-arm clamp-right clamp-metal" d="M20 15h6l9 18-2 4-4-2Z" />
+                <path class="clamp-glass" d="m6 32 6 2-1 4-6-2Zm28 0-6 2 1 4 6-2Z" />
+                <circle class="clamp-glass" cx="20" cy="13" r="3" />
+              </svg>
+            </div>
+            <canvas id="game-canvas" tabindex="0" data-i18n-aria="canvasClampLabel" aria-label="移动夹爪瞄准，点击或松手投下模型"></canvas>
+            <div id="game-over" class="game-over" role="dialog" aria-modal="false" aria-labelledby="game-over-title" hidden>
+              <button id="game-over-close" class="game-over-close" type="button" data-i18n-aria="gameOverClose" aria-label="关闭结算并查看最后状态">×</button>
+              <div class="eyebrow">EXPERIMENT COMPLETE</div>
+              <h2 id="game-over-title" data-i18n="gameComplete">本次实验完成</h2>
+              <p><span data-i18n="finalScore">得分</span> <strong id="final-score">0</strong></p>
+              <p><span data-i18n="finalLevel">最高合成等级</span> <strong id="final-level">1</strong> / 12</p>
+              <button id="game-over-restart" class="button" type="button" data-i18n="gameOverRestart">再做一次实验</button>
+            </div>
+          </section>
+          <aside class="right-panel">
+            <section class="panel next-panel">
+              <div class="eyebrow" data-i18n="next">下一个 / NEXT</div>
+              <img id="next-icon" class="next-icon" alt="" />
+              <div id="next-name" class="next-name">—</div>
+              <div id="next-model" class="next-model" data-i18n="nextLoading">装载中</div>
+            </section>
+            <section class="panel chain-panel">
+              <div class="chain-title">
+                <span data-i18n="chainTitle">合成序列</span>
+                <div class="chain-actions">
+                  <button id="chain-edit" class="chain-action" type="button" data-i18n="chainEdit">编辑</button>
+                  <button id="chain-reset" class="chain-action" type="button" data-i18n="chainResetDefault">恢复默认</button>
+                  <button id="chain-cancel" class="chain-action" type="button" data-i18n="cancel" hidden>取消</button>
+                </div>
+              </div>
+              <div id="chain" class="chain"></div>
+              <p id="chain-note" class="chain-note" data-i18n="chainViewHint">点击编辑可调整顺序。</p>
+            </section>
+          </aside>
+        </div>
+        <div id="status" class="status" role="status" data-i18n="statusLoading">正在装载实验样本…</div>
+      </main>
+      <dialog id="help-dialog" class="help-dialog" aria-labelledby="help-title">
+        <button id="help-close" class="help-close" type="button" data-i18n-aria="helpClose" aria-label="关闭说明">×</button>
+        <div class="eyebrow">GAME NOTES</div>
+        <h2 id="help-title" data-i18n="help">游戏说明</h2>
+        <h3 data-i18n="scoringTitle">计分规则</h3>
+        <p data-i18n="scoringIntro">两个同级 Logo 合成下一级，投下本身不得分。</p>
+        <table class="scoring-table">
+          <thead><tr><th data-i18n="scoreLevel">合成后等级</th><th data-i18n="scorePoints">得分</th></tr></thead>
+          <tbody>
+            <tr><td>2</td><td>1</td></tr><tr><td>3</td><td>3</td></tr>
+            <tr><td>4</td><td>6</td></tr><tr><td>5</td><td>10</td></tr>
+            <tr><td>6</td><td>15</td></tr><tr><td>7</td><td>21</td></tr>
+            <tr><td>8</td><td>28</td></tr><tr><td>9</td><td>36</td></tr>
+            <tr><td>10</td><td>45</td></tr><tr><td>11</td><td>55</td></tr>
+            <tr><td>12</td><td>66</td></tr>
+          </tbody>
+        </table>
+        <p data-i18n="scoringFinal">两个第 12 级相遇时，两者消失并获得 78 分。自然连锁逐次计分，没有额外倍率。</p>
+        <h3 data-i18n="inspirationTitle">灵感来源</h3>
+        <a class="source-link" href="https://salmon-learn-nw.gungee.jp/zh-hans/drop/" target="_blank" rel="noopener noreferrer">Salmon Learn NW《合成巨颚》（作者：ガンジー）</a>
+        <p data-i18n="inspirationDescription">参考其核心合成与计分规则；视觉与界面为本项目独立设计。</p>
+        <h3 data-i18n="contactTitle">Contact</h3>
+        <a class="source-link" href="https://x.com/Chiyo_memo_" target="_blank" rel="noopener noreferrer" aria-label="chiyo on X">@Chiyo_memo_</a>
+        <p>
+          <span data-i18n="copyrightLicensePre">游戏设计、界面与代码 © </span>
+          <a href="https://chiyolyn.github.io/" target="_blank" rel="noopener noreferrer">chiyo</a><span data-i18n="copyrightLicensePost">，保留所有权利：禁止转载与商用，允许个人学习与私藏，欢迎非商用二创（欢迎告知）。</span><br />
+          <span data-i18n="copyrightNote">Logo 及相关商标归各厂商所有，仅作识别用途。</span>
+        </p>
+      </dialog>
+      <dialog id="confirm-dialog" class="confirm-dialog" aria-labelledby="confirm-title">
+        <div class="eyebrow">MODEL SOUP</div>
+        <h2 id="confirm-title" data-i18n="restartTitle">重新开始？</h2>
+        <p id="confirm-message" data-i18n="restartConfirm">确定清空当前材料并重新开始实验吗？</p>
+        <form class="confirm-actions" method="dialog">
+          <button id="confirm-cancel" class="button secondary" value="cancel" data-i18n="cancel" autofocus>取消</button>
+          <button id="confirm-accept" class="button" value="confirm" data-i18n="restart">重新开始</button>
+        </form>
+      </dialog>
+      <dialog id="chain-edit-dialog" class="confirm-dialog" aria-labelledby="chain-edit-title">
+        <div class="eyebrow">MODEL SOUP</div>
+        <h2 id="chain-edit-title" data-i18n="chainEditingTitle">合成顺序还在编辑中</h2>
+        <p id="chain-edit-message" data-i18n="chainEditingMessage">投下仍按当前顺序进行，新顺序保存后才会生效。继续投下前，请先保存或放弃这次编辑。</p>
+        <form class="confirm-actions confirm-actions-vertical" method="dialog">
+          <button id="chain-edit-save" class="button" value="save" data-i18n="chainReorderAccept">保存顺序并重开</button>
+          <button id="chain-edit-discard" class="button secondary" value="discard" data-i18n="chainEditingDiscard">放弃修改</button>
+          <button id="chain-edit-continue" class="button secondary" value="continue" data-i18n="chainEditingContinue" autofocus>继续编辑</button>
+        </form>
+      </dialog>
+    </div>
+  </body>
+</html>
