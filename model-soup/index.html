@@ -2,29 +2,16 @@
 <html lang="zh-CN" data-game-variant="clamp">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, viewport-fit=cover" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="theme-color" content="#f5f7f5" />
     <meta name="description" content="模型汤夹爪版，夹持并投下模型图形标。" />
     <title>Model Soup</title>
     <link rel="preload" href="./background-line.webp" as="image" />
     <link rel="preload" href="./background-watercolor.webp" as="image" />
-    <style>
-      .clamp-nozzle { width: 40px; height: 44px; top: -18px; }
-      .clamp-nozzle { filter: drop-shadow(0 2px 2px rgba(20, 22, 24, .18)); }
-      .clamp-nozzle .clamp-metal { fill: url(#icon-dark); }
-      .clamp-nozzle .clamp-glass { fill: url(#icon-glass); }
-      .clamp-nozzle .clamp-arm { transition: transform .18s ease; }
-      .clamp-nozzle .clamp-left { transform-origin: 15px 16px; }
-      .clamp-nozzle .clamp-right { transform-origin: 25px 16px; }
-      .clamp-nozzle.is-open .clamp-left { transform: rotate(18deg); }
-      .clamp-nozzle.is-open .clamp-right { transform: rotate(-18deg); }
-      @media (prefers-reduced-motion: reduce) { .clamp-nozzle .clamp-arm { transition: none; } }
-    </style>
-    <script type="module" crossorigin src="./assets/clamp-CcnxBjQN.js"></script>
-    <link rel="modulepreload" crossorigin href="./assets/i18n-D96hjYL7.js">
-    <link rel="modulepreload" crossorigin href="./assets/index-2oKMwWG5.js">
-    <link rel="modulepreload" crossorigin href="./assets/main-CycKxzkA.js">
-    <link rel="stylesheet" crossorigin href="./assets/main-C3at2_B2.css">
+    <script type="module" crossorigin src="./assets/i18n-DylwU24f.js"></script>
+    <script type="module" crossorigin src="./assets/index-DWK49SRU.js"></script>
+    <script type="module" crossorigin src="./assets/main-D6csB1Gb.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/main-BNKC94sU.css">
   </head>
   <body>
     <div class="app-shell">
@@ -73,32 +60,28 @@
               <p data-i18n="debugHint">开启 `?debug=1` 后可指定当前等级。按 H 切换碰撞体。</p>
             </div>
           </aside>
-          <section class="receiver" aria-label="LLM 合成游戏区">
-            <svg class="receiver-outline" viewBox="0 0 330 480" preserveAspectRatio="none" aria-hidden="true">
-              <path vector-effect="non-scaling-stroke" d="M20 1.5H321Q328.5 1.5 328.5 10V463Q328.5 478.5 313 478.5H17Q1.5 478.5 1.5 463V16Q1.5 8 -13 1.5H20" />
-              <path class="inner-wall" vector-effect="non-scaling-stroke" d="M21 4H320Q325.5 4 325.5 11V462Q325.5 475.5 312 475.5H18Q4.5 475.5 4.5 462V19" />
-            </svg>
-            <div class="capacity-line"><span data-i18n="capacityLine">容量警戒线</span></div>
-            <div id="drop-nozzle" class="drop-nozzle clamp-nozzle" aria-hidden="true">
-              <svg viewBox="0 0 40 44">
-                <rect class="clamp-metal" x="18" y="0" width="4" height="10" rx="1" />
-                <rect class="clamp-metal" x="11" y="8" width="18" height="9" rx="2" />
-                <path class="clamp-arm clamp-left clamp-metal" d="M14 15h6L11 35l-4 2-2-4Z" />
-                <path class="clamp-arm clamp-right clamp-metal" d="M20 15h6l9 18-2 4-4-2Z" />
-                <path class="clamp-glass" d="m6 32 6 2-1 4-6-2Zm28 0-6 2 1 4 6-2Z" />
-                <circle class="clamp-glass" cx="20" cy="13" r="3" />
+          <div class="stage">
+            <section class="receiver" aria-label="LLM 合成游戏区">
+              <svg class="receiver-outline" viewBox="0 0 330 480" preserveAspectRatio="none" aria-hidden="true">
+                <path vector-effect="non-scaling-stroke" d="M20 1.5H321Q328.5 1.5 328.5 10V463Q328.5 478.5 313 478.5H17Q1.5 478.5 1.5 463V16Q1.5 8 -13 1.5H20" />
+                <path class="inner-wall" vector-effect="non-scaling-stroke" d="M21 4H320Q325.5 4 325.5 11V462Q325.5 475.5 312 475.5H18Q4.5 475.5 4.5 462V19" />
               </svg>
-            </div>
-            <canvas id="game-canvas" tabindex="0" data-i18n-aria="canvasClampLabel" aria-label="移动夹爪瞄准，点击或松手投下模型"></canvas>
-            <div id="game-over" class="game-over" role="dialog" aria-modal="false" aria-labelledby="game-over-title" hidden>
-              <button id="game-over-close" class="game-over-close" type="button" data-i18n-aria="gameOverClose" aria-label="关闭结算并查看最后状态">×</button>
-              <div class="eyebrow">EXPERIMENT COMPLETE</div>
-              <h2 id="game-over-title" data-i18n="gameComplete">本次实验完成</h2>
-              <p><span data-i18n="finalScore">得分</span> <strong id="final-score">0</strong></p>
-              <p><span data-i18n="finalLevel">最高合成等级</span> <strong id="final-level">1</strong> / 12</p>
-              <button id="game-over-restart" class="button" type="button" data-i18n="gameOverRestart">再做一次实验</button>
-            </div>
-          </section>
+              <canvas id="game-canvas" tabindex="0" data-i18n-aria="canvasClampLabel" aria-label="移动夹爪瞄准，点击或松手投下模型"></canvas>
+              <div id="load-error" class="game-over" role="alert" hidden>
+                <h2 data-i18n="loadingError">资源装载失败</h2>
+                <p id="load-error-message" data-i18n="loadingErrorHint">请检查网络，然后重试。</p>
+                <button id="load-retry" class="button" type="button" data-i18n="retry">重试</button>
+              </div>
+              <div id="game-over" class="game-over" role="dialog" aria-modal="false" aria-labelledby="game-over-title" aria-describedby="game-over-score game-over-level" tabindex="-1" hidden>
+                <button id="game-over-close" class="game-over-close" type="button" data-i18n-aria="gameOverClose" aria-label="关闭结算并查看最后状态">×</button>
+                <div class="eyebrow">EXPERIMENT COMPLETE</div>
+                <h2 id="game-over-title" data-i18n="gameComplete">本次实验完成</h2>
+                <p id="game-over-score"><span data-i18n="finalScore">得分</span> <strong id="final-score">0</strong></p>
+                <p id="game-over-level"><span data-i18n="finalLevel">最高合成等级</span> <strong id="final-level">1</strong> / 12</p>
+                <button id="game-over-restart" class="button" type="button" data-i18n="gameOverRestart">再做一次实验</button>
+              </div>
+            </section>
+          </div>
           <aside class="right-panel">
             <section class="panel next-panel">
               <div class="eyebrow" data-i18n="next">下一个 / NEXT</div>
@@ -143,11 +126,13 @@
         <h3 data-i18n="inspirationTitle">灵感来源</h3>
         <a class="source-link" href="https://salmon-learn-nw.gungee.jp/zh-hans/drop/" target="_blank" rel="noopener noreferrer">Salmon Learn NW《合成巨颚》（作者：ガンジー）</a>
         <p data-i18n="inspirationDescription">参考其核心合成与计分规则；视觉与界面为本项目独立设计。</p>
+        <h3>Contributors</h3>
+        <p><a href="https://github.com/chiyolyn" target="_blank" rel="noopener noreferrer">chiyo</a> · <a href="https://github.com/RaoHai" target="_blank" rel="noopener noreferrer">RaoHai</a> · <a href="https://github.com/Appointat" target="_blank" rel="noopener noreferrer">Appointat</a></p>
         <h3 data-i18n="contactTitle">Contact</h3>
         <a class="source-link" href="https://x.com/Chiyo_memo_" target="_blank" rel="noopener noreferrer" aria-label="chiyo on X">@Chiyo_memo_</a>
         <p>
           <span data-i18n="copyrightLicensePre">游戏设计、界面与代码 © </span>
-          <a href="https://chiyolyn.github.io/" target="_blank" rel="noopener noreferrer">chiyo</a><span data-i18n="copyrightLicensePost">，保留所有权利：禁止转载与商用，允许个人学习与私藏，欢迎非商用二创（欢迎告知）。</span><br />
+          <a href="https://chiyolyn.github.io/" target="_blank" rel="noopener noreferrer">chiyo</a><span data-i18n="copyrightLicensePost">，采用 CC BY-NC 4.0 授权：需署名、禁止商用，欢迎非商用学习、修改与二创（欢迎告知）。</span><br />
           <span data-i18n="copyrightNote">Logo 及相关商标归各厂商所有，仅作识别用途。</span>
         </p>
       </dialog>
