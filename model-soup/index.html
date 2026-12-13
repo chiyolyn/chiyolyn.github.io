@@ -4,14 +4,23 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="theme-color" content="#f5f7f5" />
-    <meta name="description" content="模型汤夹爪版，夹持并投下模型图形标。" />
+    <meta name="description" content="碰撞、发生连锁反应，合成大模型！" />
+    <meta property="og:title" content="Model Soup｜模型汤" />
+    <meta property="og:description" content="碰撞、发生连锁反应，合成大模型！" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://chiyolyn.github.io/model-soup/" />
+    <meta property="og:site_name" content="Model Soup" />
+    <meta property="og:locale" content="zh_CN" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="Model Soup｜模型汤" />
+    <meta name="twitter:description" content="碰撞、发生连锁反应，合成大模型！" />
     <title>Model Soup</title>
     <link rel="preload" href="./background-line.webp" as="image" />
     <link rel="preload" href="./background-watercolor.webp" as="image" />
-    <script type="module" crossorigin src="./assets/i18n-DylwU24f.js"></script>
-    <script type="module" crossorigin src="./assets/index-B1vLvCXS.js"></script>
-    <script type="module" crossorigin src="./assets/main-DuTdUjzY.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/main-BNKC94sU.css">
+    <script type="module" crossorigin src="./assets/i18n-NiduD0b8.js"></script>
+    <script type="module" crossorigin src="./assets/index-DHpglmzk.js"></script>
+    <script type="module" crossorigin src="./assets/main-Ca38c0t1.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/main-Ds-UfooU.css">
   </head>
   <body>
     <div class="app-shell">
@@ -44,6 +53,13 @@
             <div class="brand">Model Soup <span data-i18n="entryTitle">模型汤</span></div>
             <div class="side-controls">
               <div class="icon-controls">
+                <button id="shake" class="button secondary icon-button" type="button" data-i18n-aria="shake" data-i18n-title="shake" aria-label="晃动烧杯（剩余 3 次）" title="晃动烧杯（剩余 3 次）" disabled>
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="url(#icon-dark)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M8 3h8M9 4v4l-4 12h14l-4-12V4M2 8c-2 3-2 6 0 9M22 8c2 3 2 6 0 9" /></svg>
+                  <span id="shake-count" class="shake-count">3</span>
+                </button>
+                <button id="crazy-mobile" class="button secondary icon-button crazy-mobile" type="button" data-i18n-aria="crazyShake" data-i18n-title="crazyShake" aria-label="盖上盖子疯狂摇晃（实验）" title="盖上盖子疯狂摇晃（实验）" hidden>
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="url(#icon-dark)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M7 4h10M8 7h8l-1 13H9L8 7ZM4 10c-2 3-2 6 0 9M20 10c2 3 2 6 0 9M12 1v3" /></svg>
+                </button>
                 <button id="restart" class="button secondary icon-button" type="button" data-i18n-aria="restart" data-i18n-title="restart" aria-label="重新开始" title="重新开始">
                   <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="url(#icon-dark)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" d="M20 11a8 8 0 1 0-2 6M20 4v7h-7" /><path fill="url(#icon-glass)" d="m9 5 4 3-4 3Z" /></svg>
                 </button>
@@ -57,6 +73,7 @@
               <label for="debug-level" data-i18n="debugLevel">调试等级</label>
               <select id="debug-level"></select>
               <button id="clear-data" class="button secondary" type="button" data-i18n="clearData">清除测试数据</button>
+              <button id="crazy-shake" class="button secondary" type="button" data-i18n="crazyShake">盖上盖子疯狂摇晃（实验）</button>
               <p data-i18n="debugHint">开启 `?debug=1` 后可指定当前等级。按 H 切换碰撞体。</p>
             </div>
           </aside>
@@ -67,6 +84,7 @@
                 <path class="inner-wall" vector-effect="non-scaling-stroke" d="M21 4H320Q325.5 4 325.5 11V462Q325.5 475.5 312 475.5H18Q4.5 475.5 4.5 462V19" />
               </svg>
               <canvas id="game-canvas" tabindex="0" data-i18n-aria="canvasClampLabel" aria-label="移动夹爪瞄准，点击或松手投下模型"></canvas>
+              <button id="crazy-start" class="crazy-prompt" type="button" hidden><strong data-i18n="crazyMotionPrompt">摇晃手机</strong><span data-i18n="crazyMotionFallback">或点击开始旋转</span></button>
               <div id="load-error" class="game-over" role="alert" hidden>
                 <h2 data-i18n="loadingError">资源装载失败</h2>
                 <p id="load-error-message" data-i18n="loadingErrorHint">请检查网络，然后重试。</p>
