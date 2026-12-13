@@ -17,10 +17,10 @@
     <title>Model Soup</title>
     <link rel="preload" href="./background-line.webp" as="image" />
     <link rel="preload" href="./background-watercolor.webp" as="image" />
-    <script type="module" crossorigin src="./assets/i18n-C3EZMSg2.js"></script>
-    <script type="module" crossorigin src="./assets/index-BHL-G_8L.js"></script>
-    <script type="module" crossorigin src="./assets/main-DEVridEb.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/main-Ch39jZwH.css">
+    <script type="module" crossorigin src="./assets/i18n-yAorlABa.js"></script>
+    <script type="module" crossorigin src="./assets/index-DQ48F7C9.js"></script>
+    <script type="module" crossorigin src="./assets/main-Bz2gjPYR.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/main-XP5tgYmv.css">
   </head>
   <body>
     <div class="app-shell">
@@ -57,7 +57,7 @@
                   <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="url(#icon-dark)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M8 3h8M9 4v4l-4 12h14l-4-12V4M2 8c-2 3-2 6 0 9M22 8c2 3 2 6 0 9" /></svg>
                   <span id="shake-count" class="shake-count">3</span>
                 </button>
-                <button id="crazy-mobile" class="button secondary icon-button crazy-mobile" type="button" data-i18n-aria="crazyShake" data-i18n-title="crazyShake" aria-label="盖上盖子疯狂摇晃（实验）" title="盖上盖子疯狂摇晃（实验）" hidden>
+                <button id="crazy-entry" class="button secondary icon-button crazy-entry" type="button" data-i18n-aria="crazyShake" data-i18n-title="crazyShake" aria-label="盖上盖子疯狂摇晃" title="盖上盖子疯狂摇晃" hidden>
                   <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="url(#icon-dark)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M7 4h10M8 7h8l-1 13H9L8 7ZM4 10c-2 3-2 6 0 9M20 10c2 3 2 6 0 9M12 1v3" /></svg>
                 </button>
                 <button id="restart" class="button secondary icon-button" type="button" data-i18n-aria="restart" data-i18n-title="restart" aria-label="重新开始" title="重新开始">
@@ -73,7 +73,6 @@
               <label for="debug-level" data-i18n="debugLevel">调试等级</label>
               <select id="debug-level"></select>
               <button id="clear-data" class="button secondary" type="button" data-i18n="clearData">清除测试数据</button>
-              <button id="crazy-shake" class="button secondary" type="button" data-i18n="crazyShake">盖上盖子疯狂摇晃（实验）</button>
               <p data-i18n="debugHint">开启 `?debug=1` 后可指定当前等级。按 H 切换碰撞体。</p>
             </div>
           </aside>
@@ -141,6 +140,8 @@
           </tbody>
         </table>
         <p data-i18n="scoringFinal">两个第 12 级相遇时，两者消失并获得 78 分。自然连锁逐次计分，没有额外倍率。</p>
+        <h3 data-i18n="shakeTitle">晃动</h3>
+        <p data-i18n="shakeHelp">轻摇每局 3 次；单局达到 1000 分后解锁一次加盖疯狂旋转。</p>
         <h3 data-i18n="inspirationTitle">灵感来源</h3>
         <a class="source-link" href="https://salmon-learn-nw.gungee.jp/zh-hans/drop/" target="_blank" rel="noopener noreferrer">Salmon Learn NW《合成巨颚》（作者：ガンジー）</a>
         <p data-i18n="inspirationDescription">参考其核心合成与计分规则；视觉与界面为本项目独立设计。</p>
